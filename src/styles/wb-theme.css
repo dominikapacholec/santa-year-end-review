@@ -1,0 +1,40 @@
+/*
+ * Bridges the Christmas tokens into the Workflow Builder SDK.
+ *
+ * Primitive --wb-ds-colors-* tokens must live on :root (the canvas geometry
+ * reads them there); this file loads after @workflowbuilder/sdk/style.css,
+ * so these declarations win.
+ */
+:root {
+  /* Accent scale -> pine green (selection, primary buttons, focus) */
+  --wb-ds-colors-acc1-50: #eef6f1;
+  --wb-ds-colors-acc1-100: #d3e8db;
+  --wb-ds-colors-acc1-200: #a9d0b8;
+  --wb-ds-colors-acc1-300: #79b394;
+  --wb-ds-colors-acc1-400: #4f9572;
+  --wb-ds-colors-acc1-500: #2b6648;
+  --wb-ds-colors-acc1-500-10: rgb(43 102 72 / 10%);
+  --wb-ds-colors-acc1-500-20: rgb(43 102 72 / 20%);
+  --wb-ds-colors-acc1-500-30: rgb(43 102 72 / 30%);
+  --wb-ds-colors-acc1-500-40: rgb(43 102 72 / 40%);
+  --wb-ds-colors-acc1-500-50: rgb(43 102 72 / 50%);
+  --wb-ds-colors-acc1-600: #22553b;
+  --wb-ds-colors-acc1-700: #1f4d36;
+  --wb-ds-colors-acc1-800: #173a29;
+  --wb-ds-colors-acc1-900: #10291d;
+
+  /* Warm the neutral surfaces a little */
+  --wb-ds-colors-gray-100: #fffdf8;
+  --wb-ds-colors-gray-200: #f8f2e5;
+  --wb-ds-colors-gray-300: #f1e9d7;
+  --wb-ds-colors-gray-400: #ddd2ba;
+  --wb-ds-colors-gray-450: #c7bb9f;
+}
+
+.workflow-builder-root {
+  --wb-public-background-color: var(--xm-cream-100);
+  --wb-public-canvas-grid-color: rgb(169 127 28 / 22%);
+  --wb-public-font-family: var(--xm-font-body);
+  --wb-public-transition: var(--xm-duration) var(--xm-ease);
+  --wb-public-scroll-thumb-color: var(--xm-cream-400);
+}

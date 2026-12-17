@@ -1,0 +1,66 @@
+/*
+ * Christmas design tokens. Everything in the app reads these; nothing
+ * hard-codes a colour. Prefix: --xm- (Christmas mode).
+ */
+:root {
+  /* Forest & pine: primary surfaces, the header, the final node */
+  --xm-forest-950: #0b2016;
+  --xm-forest-900: #10291d;
+  --xm-forest-800: #173a29;
+  --xm-forest-700: #1f4d36;
+  --xm-pine-600: #2b6648;
+  --xm-pine-500: #37805b;
+  --xm-pine-300: #8fbfa2;
+  --xm-pine-100: #e2efe6;
+
+  /* Cream: canvas and cards */
+  --xm-cream-50: #fffdf8;
+  --xm-cream-100: #fbf6ea;
+  --xm-cream-200: #f4ecd9;
+  --xm-cream-300: #e7dbc0;
+  --xm-cream-400: #d6c6a2;
+
+  /* Christmas red: start, alarms, chaos */
+  --xm-red-800: #7a1713;
+  --xm-red-700: #941d18;
+  --xm-red-600: #ae261f;
+  --xm-red-500: #c7372c;
+  --xm-red-100: #f8e2dd;
+
+  /* Gold: accents, decisions, highlights */
+  --xm-gold-700: #8a6514;
+  --xm-gold-600: #a97f1c;
+  --xm-gold-500: #c9a227;
+  --xm-gold-300: #e5cd7d;
+  --xm-gold-100: #f8efd2;
+
+  /* Ink: text */
+  --xm-ink-900: #1c231f;
+  --xm-ink-700: #3c4640;
+  --xm-ink-500: #69736d;
+  --xm-ink-300: #a5aca7;
+
+  /* Stage identity colours */
+  --xm-stage-review: var(--xm-gold-600);
+  --xm-stage-chaos: var(--xm-red-600);
+  --xm-stage-verdict: var(--xm-pine-600);
+
+  /* Typography */
+  --xm-font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --xm-font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Shape */
+  --xm-radius-s: 6px;
+  --xm-radius-m: 12px;
+  --xm-radius-l: 18px;
+  --xm-radius-pill: 999px;
+
+  /* Depth */
+  --xm-shadow-card: 0 1px 2px rgb(28 35 31 / 8%), 0 6px 16px -6px rgb(28 35 31 / 18%);
+  --xm-shadow-lift: 0 2px 4px rgb(28 35 31 / 10%), 0 14px 28px -10px rgb(28 35 31 / 30%);
+  --xm-shadow-glow-gold: 0 0 0 1px rgb(201 162 39 / 55%), 0 0 28px 4px rgb(229 205 125 / 45%);
+
+  /* Motion */
+  --xm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --xm-duration: 180ms;
+}

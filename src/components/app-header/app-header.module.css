@@ -1,0 +1,47 @@
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 28px 16px;
+  color: var(--xm-cream-100);
+  background:
+    radial-gradient(circle at 12% 30%, rgb(255 255 255 / 6%) 0 1px, transparent 2px) 0 0 / 46px 46px,
+    radial-gradient(circle at 70% 60%, rgb(255 255 255 / 5%) 0 1px, transparent 2px) 0 0 / 38px 38px,
+    linear-gradient(180deg, var(--xm-forest-800), var(--xm-forest-900));
+  overflow: hidden;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--xm-gold-300);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--xm-font-display);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 650;
+  font-variation-settings: 'SOFT' 50, 'WONK' 1;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0;
+  font-family: var(--xm-font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--xm-pine-300);
+}

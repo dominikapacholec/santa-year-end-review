@@ -13,14 +13,20 @@ import { useSleighRide } from './use-sleigh-ride';
  * words from that node, so a visitor's edits show up here too.
  */
 export function FinaleOverlay() {
-  const arrival = useRideStore((state) => (state.active ? state.nodePath.length : 0));
-  const currentId = useRideStore((state) => state.nodePath.at(-1));
+  const currentId = useRideStore((state) => (state.active ? state.nodePath.at(-1) : undefined));
   const finale = useStore((store) => store.nodes.find((node) => node.id === currentId && node.type === NODE_KIND.end));
-  const [dismissedAt, setDismissedAt] = useState(0);
+  // Closing hides the finale only while the sleigh stays there: leave it
+  // (Back, Ride again, a new ride) and the next arrival shows it again.
+  const [dismissed, setDismissed] = useState(false);
   const { start, stop } = useSleighRide();
   const primary = useRef<HTMLButtonElement>(null);
 
-  const open = Boolean(finale) && dismissedAt !== arrival;
+  const atFinale = Boolean(finale);
+  const open = atFinale && !dismissed;
+
+  useEffect(() => {
+    if (!atFinale) setDismissed(false);
+  }, [atFinale]);
 
   useEffect(() => {
     if (!open) return;
@@ -28,12 +34,12 @@ export function FinaleOverlay() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        setDismissedAt(arrival);
+        setDismissed(true);
       }
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [open, arrival]);
+  }, [open]);
 
   if (!open || !finale) return null;
 
@@ -76,7 +82,7 @@ export function FinaleOverlay() {
         </div>
       </div>
 
-      <button type="button" className={styles['close']} onClick={() => setDismissedAt(arrival)} aria-label="Close">
+      <button type="button" className={styles['close']} onClick={() => setDismissed(true)} aria-label="Close">
         ×
       </button>
     </div>

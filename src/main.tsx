@@ -1,0 +1,18 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+
+import '@workflowbuilder/sdk/style.css';
+import './styles/global.css';
+
+import { App } from './app/app';
+
+const container = document.getElementById('app');
+if (!container) {
+  throw new Error('Missing #app container');
+}
+
+createRoot(container).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

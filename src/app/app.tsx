@@ -4,6 +4,7 @@ import type { WorkflowBuilderLoadContext } from '@workflowbuilder/sdk';
 import styles from './app.module.css';
 
 import { AppHeader } from '../components/app-header/app-header';
+import { GiftTag } from '../components/gift-tag/gift-tag';
 import { diagramTemplates, santaDiagram } from '../diagram/santa-diagram';
 import { edgeTemplates } from '../edges/edge-templates';
 import { appIcons } from '../icons';
@@ -47,6 +48,7 @@ export function App() {
           <WorkflowBuilder.DefaultLayout />
         </main>
       </div>
+      <GiftTag />
     </WorkflowBuilder.Root>
   );
 }

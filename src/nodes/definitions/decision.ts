@@ -15,7 +15,6 @@ const uischema: UISchema = {
     giftTag<typeof schema>([
       { key: 'label', label: 'Question', control: 'TextArea' },
       { key: 'description', label: 'Fine print', control: 'TextArea' },
-      { key: 'stage', label: 'Stage', control: 'Select' },
     ]),
   ],
 };
@@ -31,6 +30,5 @@ export const decisionNode: PaletteItem<typeof schema> = {
   defaultPropertiesData: {
     label: 'Is this a good idea?',
     description: '',
-    stage: 'chaos',
   },
 };

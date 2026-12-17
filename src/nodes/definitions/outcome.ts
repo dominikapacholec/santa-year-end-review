@@ -16,7 +16,6 @@ const uischema: UISchema = {
       { key: 'label', label: 'Verdict', control: 'TextArea' },
       { key: 'description', label: 'Footnote', control: 'TextArea' },
       { key: 'tone', label: 'Mood', control: 'Select' },
-      { key: 'stage', label: 'Stage', control: 'Select' },
     ]),
   ],
 };
@@ -32,7 +31,6 @@ export const outcomeNode: PaletteItem<typeof schema> = {
   defaultPropertiesData: {
     label: 'Ho ho hold on a second.',
     description: '',
-    stage: 'chaos',
     tone: 'meh',
   },
 };

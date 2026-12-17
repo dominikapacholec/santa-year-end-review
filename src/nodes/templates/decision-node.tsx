@@ -10,12 +10,12 @@ import { NodeShell } from './node-shell';
 
 export const DecisionNodeTemplate = defineNodeTemplate<XmasProperties>(
   memo(({ id, icon, label, description, data, selected, layoutDirection }: WorkflowBuilderNodeTemplateProps<XmasProperties>) => {
-    const stage = data?.properties.stage ?? 'chaos';
+    const stage = data?.properties.stage;
 
     return (
       <NodeShell
         id={id}
-        className={clsx(styles['decision'], styles[`stage-${stage}`])}
+        className={clsx(styles['decision'], stage && styles[`stage-${stage}`])}
         selected={selected}
         layoutDirection={layoutDirection}
       >
@@ -25,7 +25,7 @@ export const DecisionNodeTemplate = defineNodeTemplate<XmasProperties>(
           </span>
         </span>
         <div className={styles['body']}>
-          <span className={styles['kicker']}>Big question · {STAGES[stage].short}</span>
+          <span className={styles['kicker']}>Big question{stage ? ` · ${STAGES[stage].short}` : ''}</span>
           <p className={styles['title']}>{label}</p>
           {description && <p className={styles['description']}>{description}</p>}
         </div>

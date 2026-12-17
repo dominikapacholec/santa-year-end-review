@@ -15,7 +15,6 @@ const uischema: UISchema = {
     giftTag<typeof schema>([
       { key: 'label', label: 'Task', control: 'TextArea' },
       { key: 'description', label: 'Details', control: 'TextArea' },
-      { key: 'stage', label: 'Stage', control: 'Select' },
     ]),
   ],
 };
@@ -31,6 +30,5 @@ export const taskNode: PaletteItem<typeof schema> = {
   defaultPropertiesData: {
     label: 'Untangle the fairy lights',
     description: '',
-    stage: 'chaos',
   },
 };

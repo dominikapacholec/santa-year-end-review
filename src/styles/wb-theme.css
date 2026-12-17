@@ -23,20 +23,20 @@
   --wb-ds-colors-acc1-800: #173a29;
   --wb-ds-colors-acc1-900: #10291d;
 
-  /* Warm the neutral surfaces a little */
-  --wb-ds-colors-gray-100: #fffdf8;
-  --wb-ds-colors-gray-200: #f8f2e5;
-  --wb-ds-colors-gray-300: #f1e9d7;
-  --wb-ds-colors-gray-400: #ddd2ba;
-  --wb-ds-colors-gray-450: #c7bb9f;
+  /* "Snow" neutrals: white panels, a whisper of pine in the greys */
+  --wb-ds-colors-gray-100: #ffffff;
+  --wb-ds-colors-gray-200: #f6f7f5;
+  --wb-ds-colors-gray-300: #eef0ec;
+  --wb-ds-colors-gray-400: #d9ddd6;
+  --wb-ds-colors-gray-450: #c2c8c0;
 }
 
 .workflow-builder-root {
-  --wb-public-background-color: var(--xm-cream-100);
-  --wb-public-canvas-grid-color: rgb(169 127 28 / 22%);
+  --wb-public-background-color: var(--xm-snow-100);
+  --wb-public-canvas-grid-color: rgb(60 70 64 / 16%);
   --wb-public-font-family: var(--xm-font-body);
   --wb-public-transition: var(--xm-duration) var(--xm-ease);
-  --wb-public-scroll-thumb-color: var(--xm-cream-400);
+  --wb-public-scroll-thumb-color: var(--wb-ds-colors-gray-450);
 }
 
 .workflow-builder-root {

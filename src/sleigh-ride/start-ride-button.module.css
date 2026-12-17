@@ -25,3 +25,13 @@
   color: var(--xm-forest-900);
   background: linear-gradient(135deg, var(--xm-gold-300), var(--xm-gold-500));
 }
+
+@media (max-width: 1100px) {
+  .wide {
+    display: none;
+  }
+
+  .button > span::first-letter {
+    text-transform: uppercase;
+  }
+}

@@ -32,6 +32,7 @@ export function StageNav() {
           className={styles['chip']}
           data-stage={stage}
           title={`Stage ${index + 1}: ${STAGES[stage].title}`}
+          aria-label={`Show stage ${index + 1}: ${STAGES[stage].title}`}
           onClick={() => goTo(stage)}
         >
           <span className={styles['number']}>{index + 1}</span>

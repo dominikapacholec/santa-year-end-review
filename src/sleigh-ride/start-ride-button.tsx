@@ -11,9 +11,15 @@ export function StartRideButton() {
   const { start, stop } = useSleighRide();
 
   return (
-    <button type="button" className={styles['button']} onClick={active ? stop : start} aria-pressed={active}>
+    <button type="button" className={styles['button']} onClick={active ? stop : start}>
       <Icon name={active ? 'FlagCheckered' : 'Sparkle'} size="inherit" />
-      {active ? 'Leave the sleigh' : 'Take the sleigh ride'}
+      {active ? (
+        'Leave the sleigh'
+      ) : (
+        <span>
+          <span className={styles['wide']}>Take the </span>sleigh ride
+        </span>
+      )}
     </button>
   );
 }

@@ -1,5 +1,7 @@
 .tag {
   position: relative;
+  transform-origin: 0 0;
+  animation: tag-swing 520ms var(--xm-ease);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -133,4 +135,20 @@
   padding: 2px 6px 0 26px;
   font-size: 12px;
   color: var(--xm-ink-500);
+}
+
+@keyframes tag-swing {
+  0% {
+    opacity: 0;
+    transform: rotate(-3deg) translateY(-6px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: rotate(0.8deg);
+  }
+
+  100% {
+    transform: none;
+  }
 }

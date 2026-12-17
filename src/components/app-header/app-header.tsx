@@ -1,5 +1,3 @@
-import { useFitView } from '@workflowbuilder/sdk';
-
 import styles from './app-header.module.css';
 
 import { StartRideButton } from '../../sleigh-ride/start-ride-button';
@@ -10,8 +8,6 @@ import { Emblem } from './emblem';
 
 /** Festive app header. Lives inside <WorkflowBuilder.Root>, so it can drive the canvas. */
 export function AppHeader() {
-  const fitView = useFitView();
-
   return (
     <header className={styles['header']}>
       <Snowfall flakes={42} />
@@ -27,9 +23,6 @@ export function AppHeader() {
       <StageNav />
 
       <div className={styles['actions']}>
-        <button type="button" className={styles['ghost']} onClick={fitView}>
-          Fit view
-        </button>
         <ResetButton className={styles['ghost']} />
         <StartRideButton />
       </div>

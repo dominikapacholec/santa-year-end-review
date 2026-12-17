@@ -1,0 +1,72 @@
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--xm-radius-pill);
+  background: rgb(0 0 0 / 22%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 6px;
+  border: 0;
+  border-radius: var(--xm-radius-pill);
+  font: 600 13px/1 var(--xm-font-body);
+  color: var(--xm-cream-100);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--xm-duration) var(--xm-ease);
+}
+
+.chip:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-family: var(--xm-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--xm-forest-900);
+  background: var(--chip-color);
+}
+
+.chip[data-stage='review'] {
+  --chip-color: var(--xm-gold-300);
+}
+
+.chip[data-stage='chaos'] {
+  --chip-color: #f0a79d;
+}
+
+.chip[data-stage='verdict'] {
+  --chip-color: var(--xm-pine-300);
+}
+
+.all {
+  padding: 0 14px;
+  color: var(--xm-gold-300);
+}
+
+@media (max-width: 1280px) {
+  .label {
+    display: none;
+  }
+
+  .chip {
+    padding-right: 6px;
+  }
+
+  .all {
+    padding: 0 12px;
+  }
+}

@@ -1,5 +1,6 @@
 .header {
   position: relative;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -7,13 +8,38 @@
   padding: 14px 28px 16px;
   color: var(--xm-cream-100);
   background:
-    radial-gradient(circle at 12% 30%, rgb(255 255 255 / 6%) 0 1px, transparent 2px) 0 0 / 46px 46px,
-    radial-gradient(circle at 70% 60%, rgb(255 255 255 / 5%) 0 1px, transparent 2px) 0 0 / 38px 38px,
+    radial-gradient(ellipse at 85% -40%, rgb(201 162 39 / 18%), transparent 55%),
+    radial-gradient(ellipse at 0% 120%, rgb(174 38 31 / 22%), transparent 50%),
     linear-gradient(180deg, var(--xm-forest-800), var(--xm-forest-900));
-  overflow: hidden;
+}
+
+/* Ribbon: red band edged in gold, where the header meets the canvas. */
+.header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 6px;
+  background: linear-gradient(180deg, var(--xm-gold-500) 0 1.5px, var(--xm-red-600) 1.5px 4.5px, var(--xm-gold-500) 4.5px);
 }
 
 .brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.emblem {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 35%));
+  animation: swing 6s ease-in-out infinite;
+  transform-origin: 50% 0;
+}
+
+.titles {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -31,11 +57,14 @@
 .title {
   margin: 0;
   font-family: var(--xm-font-display);
-  font-size: clamp(20px, 2.2vw, 28px);
+  font-size: clamp(20px, 2vw, 27px);
   font-weight: 650;
-  font-variation-settings: 'SOFT' 50, 'WONK' 1;
+  font-variation-settings:
+    'SOFT' 50,
+    'WONK' 1;
   line-height: 1.15;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .subtitle {
@@ -44,4 +73,53 @@
   font-style: italic;
   font-size: 14px;
   color: var(--xm-pine-300);
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ghost {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid rgb(229 205 125 / 45%);
+  border-radius: var(--xm-radius-pill);
+  font: 600 13px/1 var(--xm-font-body);
+  color: var(--xm-cream-100);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background var(--xm-duration) var(--xm-ease),
+    border-color var(--xm-duration) var(--xm-ease);
+}
+
+.ghost:hover {
+  border-color: var(--xm-gold-300);
+  background: rgb(255 255 255 / 8%);
+}
+
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem {
+    animation: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .subtitle {
+    display: none;
+  }
 }

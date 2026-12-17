@@ -23,6 +23,9 @@ export const builtInControls = {
 
 export const reactFlowProps = {
   zoomOnDoubleClick: false,
+  // The diagram is laid out on card centre lines, not on the SDK's 18px grid;
+  // snapping would nudge cards and put kinks into straight edges.
+  snapToGrid: false,
   minZoom: 0.12,
   maxZoom: 1.6,
 } satisfies WorkflowBuilderReactFlowProps;

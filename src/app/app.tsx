@@ -23,30 +23,30 @@ function onLoad({ isEmpty, actions }: WorkflowBuilderLoadContext) {
 
 export function App() {
   return (
-    <div className={styles['shell']}>
-      <AppHeader />
-      <main className={styles['workspace']}>
-        <WorkflowBuilder.Root
-          name={WORKFLOW_NAME}
-          theme="light"
-          layoutDirection="RIGHT"
-          icons={appIcons}
-          nodeTypes={paletteItems}
-          nodeTemplates={nodeTemplates}
-          edgeTemplates={edgeTemplates}
-          diagramTemplates={diagramTemplates}
-          initialNodes={initialNodes}
-          initialEdges={initialEdges}
-          integration={integration}
-          onLoad={onLoad}
-          isValidConnection={isValidConnection}
-          builtInControls={builtInControls}
-          reactFlowProps={reactFlowProps}
-          edgeEndpoint="arrow"
-        >
+    <WorkflowBuilder.Root
+      name={WORKFLOW_NAME}
+      theme="light"
+      layoutDirection="RIGHT"
+      icons={appIcons}
+      nodeTypes={paletteItems}
+      nodeTemplates={nodeTemplates}
+      edgeTemplates={edgeTemplates}
+      diagramTemplates={diagramTemplates}
+      initialNodes={initialNodes}
+      initialEdges={initialEdges}
+      integration={integration}
+      onLoad={onLoad}
+      isValidConnection={isValidConnection}
+      builtInControls={builtInControls}
+      reactFlowProps={reactFlowProps}
+      edgeEndpoint="arrow"
+    >
+      <div className={styles['shell']}>
+        <AppHeader />
+        <main className={styles['workspace']}>
           <WorkflowBuilder.DefaultLayout />
-        </WorkflowBuilder.Root>
-      </main>
-    </div>
+        </main>
+      </div>
+    </WorkflowBuilder.Root>
   );
 }

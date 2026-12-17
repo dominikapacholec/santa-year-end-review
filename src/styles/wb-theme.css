@@ -56,3 +56,17 @@
 .workflow-builder-root .react-flow__node-xmas-section {
   pointer-events: none;
 }
+
+/* Sleigh Ride: the travelled path is a thick red ribbon, the rest fades away. */
+.workflow-builder-root {
+  --wb-public-edge-run-status-stroke-sleigh: var(--xm-red-500);
+}
+
+.workflow-builder-root path[data-run-state='completed'],
+.workflow-builder-root path[data-run-state='running'] {
+  --wb-public-edge-stroke-width: 3.5px;
+}
+
+.workflow-builder-root path[data-run-state='outOfRun'] {
+  opacity: 0.35;
+}

@@ -9,11 +9,12 @@ import { STAGES, type XmasProperties } from '../node-kinds';
 import { NodeShell } from './node-shell';
 
 export const DecisionNodeTemplate = defineNodeTemplate<XmasProperties>(
-  memo(({ icon, label, description, data, selected, layoutDirection }: WorkflowBuilderNodeTemplateProps<XmasProperties>) => {
+  memo(({ id, icon, label, description, data, selected, layoutDirection }: WorkflowBuilderNodeTemplateProps<XmasProperties>) => {
     const stage = data?.properties.stage ?? 'chaos';
 
     return (
       <NodeShell
+        id={id}
         className={clsx(styles['decision'], styles[`stage-${stage}`])}
         selected={selected}
         layoutDirection={layoutDirection}

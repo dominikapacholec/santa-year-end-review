@@ -6,7 +6,11 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import styles from './node-shell.module.css';
 
+import { useRideNodeState } from '../../sleigh-ride/ride-store';
+
 type NodeShellProps = {
+  /** Node id, so the shell can light up during a Sleigh Ride. */
+  id: string;
   className?: string;
   style?: CSSProperties;
   selected?: boolean;
@@ -22,6 +26,7 @@ const SOURCE_ID = getHandleId({ handleType: 'source' });
 
 /** Shared frame for every festive node: ports, selection ring, hover lift. */
 export function NodeShell({
+  id,
   className,
   style,
   selected = false,
@@ -31,9 +36,14 @@ export function NodeShell({
   children,
 }: NodeShellProps) {
   const isHorizontal = layoutDirection === 'RIGHT';
+  const ride = useRideNodeState(id);
 
   return (
-    <div className={clsx(styles['shell'], selected && styles['selected'], className)} style={style}>
+    <div
+      className={clsx(styles['shell'], selected && styles['selected'], className)}
+      style={style}
+      data-ride={ride === 'off' ? undefined : ride}
+    >
       {children}
       {hasTarget && (
         <Handle

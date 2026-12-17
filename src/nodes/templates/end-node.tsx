@@ -8,12 +8,12 @@ import type { XmasProperties } from '../node-kinds';
 import { NodeShell } from './node-shell';
 
 export const EndNodeTemplate = defineNodeTemplate<XmasProperties>(
-  memo(({ icon, label, description = '', data, selected, layoutDirection }: WorkflowBuilderNodeTemplateProps<XmasProperties>) => {
+  memo(({ id, icon, label, description = '', data, selected, layoutDirection }: WorkflowBuilderNodeTemplateProps<XmasProperties>) => {
     const { headline, shout, statusText } = data?.properties ?? {};
     const paragraphs = description.split(/\n{2,}/).filter(Boolean);
 
     return (
-      <NodeShell className={styles['end']} selected={selected} layoutDirection={layoutDirection} hasSource={false}>
+      <NodeShell id={id} className={styles['end']} selected={selected} layoutDirection={layoutDirection} hasSource={false}>
         <span className={styles['end-star']} aria-hidden>
           <Icon name={icon} size="inherit" />
         </span>

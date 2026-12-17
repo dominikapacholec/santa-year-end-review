@@ -11,9 +11,9 @@ export const NODE_KIND = {
 export type NodeKind = (typeof NODE_KIND)[keyof typeof NODE_KIND];
 
 export const STAGES = {
-  review: { short: 'Stage 1', title: 'The Year-End Review' },
-  chaos: { short: 'Stage 2', title: 'Christmas Preparation & Chaos' },
-  verdict: { short: 'Stage 3', title: 'Final Verdict' },
+  review: { short: 'Stage 1', nav: 'Review', title: 'The Year-End Review' },
+  chaos: { short: 'Stage 2', nav: 'Chaos', title: 'Christmas Preparation & Chaos' },
+  verdict: { short: 'Stage 3', nav: 'Verdict', title: 'Final Verdict' },
 } as const;
 
 export type Stage = keyof typeof STAGES;

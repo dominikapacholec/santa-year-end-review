@@ -7,7 +7,7 @@ import styles from './section-node.module.css';
 
 import type { XmasProperties } from '../node-kinds';
 
-export type SectionLane = { title: string; icon: IconType; offsetY: number };
+export type SectionLane = { title: string; icon: IconType; offsetX: number; offsetY: number };
 
 export type SectionProperties = XmasProperties & {
   index?: number;
@@ -39,7 +39,7 @@ export const SectionNodeTemplate = defineNodeTemplate<SectionProperties>(
           </div>
         </header>
         {lanes.map((lane) => (
-          <span key={lane.title} className={styles['lane']} style={{ top: lane.offsetY }}>
+          <span key={lane.title} className={styles['lane']} style={{ left: lane.offsetX, top: lane.offsetY }}>
             <Icon name={lane.icon} size="inherit" />
             {lane.title}
           </span>

@@ -67,7 +67,6 @@
 
 .lane {
   position: absolute;
-  left: 32px;
   display: inline-flex;
   align-items: center;
   gap: 7px;

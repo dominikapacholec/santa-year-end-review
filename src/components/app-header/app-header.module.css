@@ -88,6 +88,7 @@
   border: 1px solid rgb(229 205 125 / 45%);
   border-radius: var(--xm-radius-pill);
   font: 600 13px/1 var(--xm-font-body);
+  white-space: nowrap;
   color: var(--xm-cream-100);
   background: transparent;
   cursor: pointer;
@@ -118,8 +119,18 @@
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1360px) {
   .subtitle {
     display: none;
+  }
+}
+
+@media (max-width: 1040px) {
+  .kicker {
+    display: none;
+  }
+
+  .title {
+    font-size: 19px;
   }
 }

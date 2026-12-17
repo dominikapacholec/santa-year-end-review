@@ -8,8 +8,8 @@ import type { XmasProperties } from '../node-kinds';
 import { NodeShell } from './node-shell';
 
 export const StartNodeTemplate = defineNodeTemplate<XmasProperties>(
-  memo(({ icon, label, description, selected, layoutDirection }: WorkflowBuilderNodeTemplateProps<XmasProperties>) => (
-    <NodeShell className={styles['start']} selected={selected} layoutDirection={layoutDirection} hasTarget={false}>
+  memo(({ id, icon, label, description, selected, layoutDirection }: WorkflowBuilderNodeTemplateProps<XmasProperties>) => (
+    <NodeShell id={id} className={styles['start']} selected={selected} layoutDirection={layoutDirection} hasTarget={false}>
       <span className={styles['start-bell']}>
         <Icon name={icon} size="inherit" />
       </span>

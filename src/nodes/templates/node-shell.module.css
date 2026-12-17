@@ -32,3 +32,47 @@
 :global(.react-flow.connecting) .handle {
   opacity: 1;
 }
+
+/* ---------- Sleigh Ride ---------- */
+.shell[data-ride] {
+  transition:
+    opacity 300ms var(--xm-ease),
+    filter 300ms var(--xm-ease),
+    transform var(--xm-duration) var(--xm-ease);
+}
+
+.shell[data-ride='idle'] {
+  opacity: 0.32;
+  filter: saturate(0.4);
+}
+
+.shell[data-ride='visited'] {
+  box-shadow: 0 0 0 3px rgb(201 162 39 / 55%);
+}
+
+.shell[data-ride='current'] {
+  transform: scale(1.04);
+  animation: sleigh-here 1.8s ease-in-out infinite;
+}
+
+@keyframes sleigh-here {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px var(--xm-gold-500),
+      0 0 0 0 rgb(229 205 125 / 60%);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 3px var(--xm-gold-500),
+      0 0 0 14px rgb(229 205 125 / 0%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell[data-ride='current'] {
+    animation: none;
+    box-shadow: 0 0 0 4px var(--xm-gold-500);
+  }
+}

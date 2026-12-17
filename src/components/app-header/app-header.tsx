@@ -2,6 +2,7 @@ import { useFitView } from '@workflowbuilder/sdk';
 
 import styles from './app-header.module.css';
 
+import { StartRideButton } from '../../sleigh-ride/start-ride-button';
 import { ResetButton } from '../reset-button/reset-button';
 import { Snowfall } from '../snowfall/snowfall';
 import { StageNav } from '../stage-nav/stage-nav';
@@ -30,6 +31,7 @@ export function AppHeader() {
           Fit view
         </button>
         <ResetButton className={styles['ghost']} />
+        <StartRideButton />
       </div>
     </header>
   );

@@ -26,9 +26,16 @@ export function StageNav() {
   return (
     <nav className={styles['nav']} aria-label="Jump to a stage">
       {(Object.keys(STAGES) as Stage[]).map((stage, index) => (
-        <button key={stage} type="button" className={styles['chip']} data-stage={stage} onClick={() => goTo(stage)}>
+        <button
+          key={stage}
+          type="button"
+          className={styles['chip']}
+          data-stage={stage}
+          title={`Stage ${index + 1}: ${STAGES[stage].title}`}
+          onClick={() => goTo(stage)}
+        >
           <span className={styles['number']}>{index + 1}</span>
-          <span className={styles['label']}>{STAGES[stage].title}</span>
+          <span className={styles['label']}>{STAGES[stage].nav}</span>
         </button>
       ))}
       <button type="button" className={`${styles['chip']} ${styles['all']}`} onClick={fitAll}>

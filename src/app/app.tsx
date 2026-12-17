@@ -9,6 +9,7 @@ import { diagramTemplates, santaDiagram } from '../diagram/santa-diagram';
 import { edgeTemplates } from '../edges/edge-templates';
 import { appIcons } from '../icons';
 import { edgeHighlightPlugin } from '../sleigh-ride/edge-highlight-plugin';
+import { FinaleOverlay } from '../sleigh-ride/finale-overlay';
 import { SleighRidePanel } from '../sleigh-ride/sleigh-ride-panel';
 import { paletteItems } from '../nodes/palette';
 import { nodeTemplates } from '../nodes/templates/node-templates';
@@ -56,6 +57,7 @@ export function App() {
         </main>
       </div>
       <GiftTag />
+      <FinaleOverlay />
     </WorkflowBuilder.Root>
   );
 }

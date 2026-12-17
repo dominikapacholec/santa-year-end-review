@@ -38,3 +38,21 @@
   --wb-public-transition: var(--xm-duration) var(--xm-ease);
   --wb-public-scroll-thumb-color: var(--xm-cream-400);
 }
+
+.workflow-builder-root {
+  /* Garland-coloured edges */
+  --wb-public-edge-color: #9c927a;
+  --wb-public-edge-color-hover: var(--xm-red-500);
+  --wb-public-edge-color-select: var(--xm-gold-600);
+
+  /* Custom node-icon accents used by the palette */
+  --wb-public-node-icon-color-red: var(--xm-cream-50);
+  --wb-public-node-icon-container-background-color-red: var(--xm-red-600);
+  --wb-public-node-icon-color-gold: var(--xm-forest-900);
+  --wb-public-node-icon-container-background-color-gold: var(--xm-gold-500);
+}
+
+/* Stage backgrounds are decoration: let the pointer pan straight through. */
+.workflow-builder-root .react-flow__node-xmas-section {
+  pointer-events: none;
+}

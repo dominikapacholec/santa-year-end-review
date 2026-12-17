@@ -1,0 +1,34 @@
+.shell {
+  position: relative;
+  font-family: var(--xm-font-body);
+  transition:
+    transform var(--xm-duration) var(--xm-ease),
+    box-shadow var(--xm-duration) var(--xm-ease);
+}
+
+.shell:hover {
+  transform: translateY(-1px);
+}
+
+.selected {
+  outline: 2.5px solid var(--xm-gold-500);
+  outline-offset: 3px;
+}
+
+/* Ports: small gold baubles, shown on hover and while connecting. */
+.shell .handle {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--xm-cream-50);
+  background: var(--xm-gold-500);
+  box-shadow: 0 0 0 1px var(--xm-gold-600);
+  opacity: 0;
+  transition: opacity var(--xm-duration) var(--xm-ease);
+}
+
+.shell:hover .handle,
+.selected .handle,
+:global(.react-flow__node.connectable:hover) .handle,
+:global(.react-flow.connecting) .handle {
+  opacity: 1;
+}

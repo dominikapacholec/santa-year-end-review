@@ -18,13 +18,57 @@ import { NODE_KIND } from '../nodes/node-kinds';
  */
 const STORAGE_KEY = 'santa-year-end-review/diagram/v1';
 
-function readSaved(): IntegrationDataFormat | null {
+type Saved = Pick<IntegrationDataFormat, 'nodes' | 'edges'>;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function isNode(value: unknown): boolean {
+  if (!isRecord(value) || typeof value['id'] !== 'string') return false;
+  const position = value['position'];
+  const data = value['data'];
+  return (
+    isRecord(position) &&
+    typeof position['x'] === 'number' &&
+    typeof position['y'] === 'number' &&
+    isRecord(data) &&
+    isRecord(data['properties'])
+  );
+}
+
+function isEdge(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    typeof value['id'] === 'string' &&
+    typeof value['source'] === 'string' &&
+    typeof value['target'] === 'string'
+  );
+}
+
+/**
+ * Reads a saved diagram, or null when there is none or it does not have the
+ * shape the app draws (hand-edited, truncated, or from an older version).
+ */
+export function parseSaved(raw: string | null): Saved | null {
+  if (!raw) return null;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as IntegrationDataFormat;
-    return Array.isArray(parsed.nodes) && parsed.nodes.length > 0 ? parsed : null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed)) return null;
+    const { nodes, edges } = parsed;
+    if (!Array.isArray(nodes) || nodes.length === 0 || !nodes.every(isNode)) return null;
+    if (!Array.isArray(edges) || !edges.every(isEdge)) return null;
+    return { nodes, edges } as Saved;
   } catch {
+    return null;
+  }
+}
+
+function readSaved(): Saved | null {
+  try {
+    return parseSaved(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    // Storage blocked (privacy settings): start from the built-in story.
     return null;
   }
 }
@@ -55,7 +99,11 @@ const onDataSave: OnSaveExternal = async (data) => {
 
 export const integration: WorkflowBuilderIntegration = { strategy: 'props', onDataSave };
 
-/** Forget the visitor's edits (used by "Reset layout"). */
+/** Forget the visitor's edits, so the next load starts from the built-in story. */
 export function clearSavedDiagram() {
-  localStorage.removeItem(STORAGE_KEY);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Storage blocked: there is nothing saved to forget.
+  }
 }

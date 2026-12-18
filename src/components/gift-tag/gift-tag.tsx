@@ -9,6 +9,7 @@ import { useReactFlow } from '@xyflow/react';
 
 import styles from './gift-tag.module.css';
 
+import { cameraDuration } from '../../app/motion';
 import { NODE_KIND, STAGES, type XmasProperties } from '../../nodes/node-kinds';
 
 const KIND_NAME: Record<string, string> = {
@@ -48,7 +49,7 @@ function GiftTagContent() {
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const goTo = (id: string) => {
     setSelection({ nodeIds: [id] });
-    void fitView({ nodes: [{ id }], duration: 600, maxZoom: 0.9, padding: FOCUS_PADDING });
+    void fitView({ nodes: [{ id }], duration: cameraDuration(600), maxZoom: 0.9, padding: FOCUS_PADDING });
   };
 
   if (selection.edge) {

@@ -11,7 +11,7 @@ export function StartRideButton() {
   const { start, stop } = useSleighRide();
 
   return (
-    <button type="button" className={styles['button']} onClick={active ? stop : start}>
+    <button type="button" className={styles['button']} onClick={active ? stop : start} data-ride-toggle>
       <Icon name={active ? 'FlagCheckered' : 'Sparkle'} size="inherit" />
       {active ? (
         'Leave the sleigh'

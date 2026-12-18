@@ -21,7 +21,7 @@ export const CARD: Record<CardKind, { width: number; height: number }> = {
 };
 
 /** Horizontal gap after a card, before the next one. Decisions leave room for the answer chips. */
-export const GAP_AFTER: Record<CardKind, number> = {
+const GAP_AFTER: Record<CardKind, number> = {
   start: 90,
   decision: 130,
   task: 80,
@@ -66,7 +66,7 @@ export function link(source: string, target: string, label?: string): WorkflowBu
   };
 }
 
-export type Answer = {
+type Answer = {
   /** Edge label: the answer itself ("Yes", "Lost count"). */
   answer: string;
   /** The verdict sticker it leads to. */

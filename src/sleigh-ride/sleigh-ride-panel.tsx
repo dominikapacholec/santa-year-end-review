@@ -18,7 +18,8 @@ const props = (node?: WorkflowBuilderNode) => (node?.data.properties ?? {}) as X
 type Choice = { edge: WorkflowBuilderEdge; target?: WorkflowBuilderNode };
 
 /** Elements whose keys belong to them, not to the ride: text fields and open dialogs. */
-const OWNS_ITS_KEYS = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), dialog, [role="dialog"]';
+const OWNS_ITS_KEYS =
+  'input, textarea, select, [contenteditable]:not([contenteditable="false"]), dialog, [role="dialog"]';
 
 function isRideKey(event: KeyboardEvent): boolean {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return false;

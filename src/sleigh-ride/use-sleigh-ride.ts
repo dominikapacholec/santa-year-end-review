@@ -1,4 +1,9 @@
-import { getStoreNodes, useSetSelection, useWorkflowBuilderActions, useWorkflowBuilderState } from '@workflowbuilder/sdk';
+import {
+  getStoreNodes,
+  useSetSelection,
+  useWorkflowBuilderActions,
+  useWorkflowBuilderState,
+} from '@workflowbuilder/sdk';
 
 import { NODE_KIND } from '../nodes/node-kinds';
 import { useRideStore } from './ride-store';

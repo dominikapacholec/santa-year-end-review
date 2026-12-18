@@ -19,7 +19,12 @@
   position: absolute;
   inset: auto 0 -6px;
   height: 6px;
-  background: linear-gradient(180deg, var(--xm-gold-500) 0 1.5px, var(--xm-red-600) 1.5px 4.5px, var(--xm-gold-500) 4.5px);
+  background: linear-gradient(
+    180deg,
+    var(--xm-gold-500) 0 1.5px,
+    var(--xm-red-600) 1.5px 4.5px,
+    var(--xm-gold-500) 4.5px
+  );
 }
 
 .brand {

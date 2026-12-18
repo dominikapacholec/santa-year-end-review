@@ -14,11 +14,36 @@ export const stage2: Diagram = merge(
     description: 'Santa has reviewed the year. Unfortunately, there is still one little thing to do…',
     ...SECTION_2,
     lanes: [
-      { title: 'Reindeer Ops', icon: 'Carrot', offsetX: S2.col.a - SECTION_2.x, offsetY: laneLabelOffset(lanes.reindeer, SECTION_2.y) },
-      { title: 'Sleigh & Gifts', icon: 'Gift', offsetX: S2.col.a - SECTION_2.x, offsetY: laneLabelOffset(lanes.sleigh, SECTION_2.y) },
-      { title: 'Workshop Crew', icon: 'UsersThree', offsetX: S2.col.a - SECTION_2.x, offsetY: laneLabelOffset(lanes.crew, SECTION_2.y) },
-      { title: 'Cookie Kitchen', icon: 'Cookie', offsetX: S2.col.a - SECTION_2.x, offsetY: laneLabelOffset(lanes.kitchen, SECTION_2.y) },
-      { title: 'Front Yard', icon: 'TreeEvergreen', offsetX: S2.col.a - SECTION_2.x, offsetY: laneLabelOffset(lanes.yard, SECTION_2.y) },
+      {
+        title: 'Reindeer Ops',
+        icon: 'Carrot',
+        offsetX: S2.col.a - SECTION_2.x,
+        offsetY: laneLabelOffset(lanes.reindeer, SECTION_2.y),
+      },
+      {
+        title: 'Sleigh & Gifts',
+        icon: 'Gift',
+        offsetX: S2.col.a - SECTION_2.x,
+        offsetY: laneLabelOffset(lanes.sleigh, SECTION_2.y),
+      },
+      {
+        title: 'Workshop Crew',
+        icon: 'UsersThree',
+        offsetX: S2.col.a - SECTION_2.x,
+        offsetY: laneLabelOffset(lanes.crew, SECTION_2.y),
+      },
+      {
+        title: 'Cookie Kitchen',
+        icon: 'Cookie',
+        offsetX: S2.col.a - SECTION_2.x,
+        offsetY: laneLabelOffset(lanes.kitchen, SECTION_2.y),
+      },
+      {
+        title: 'Front Yard',
+        icon: 'TreeEvergreen',
+        offsetX: S2.col.a - SECTION_2.x,
+        offsetY: laneLabelOffset(lanes.yard, SECTION_2.y),
+      },
     ],
   }),
 

@@ -24,7 +24,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
-function isNode(value: unknown): boolean {
+function isNode(value: unknown): value is WorkflowBuilderNode {
   if (!isRecord(value) || typeof value['id'] !== 'string') return false;
   const position = value['position'];
   const data = value['data'];
@@ -37,13 +37,17 @@ function isNode(value: unknown): boolean {
   );
 }
 
-function isEdge(value: unknown): boolean {
+function isEdge(value: unknown): value is WorkflowBuilderEdge {
   return (
     isRecord(value) &&
     typeof value['id'] === 'string' &&
     typeof value['source'] === 'string' &&
     typeof value['target'] === 'string'
   );
+}
+
+function isListOf<T>(value: unknown, isItem: (item: unknown) => item is T): value is T[] {
+  return Array.isArray(value) && value.every(isItem);
 }
 
 /**
@@ -56,9 +60,8 @@ export function parseSaved(raw: string | null): Saved | null {
     const parsed: unknown = JSON.parse(raw);
     if (!isRecord(parsed)) return null;
     const { nodes, edges } = parsed;
-    if (!Array.isArray(nodes) || nodes.length === 0 || !nodes.every(isNode)) return null;
-    if (!Array.isArray(edges) || !edges.every(isEdge)) return null;
-    return { nodes, edges } as Saved;
+    if (!isListOf(nodes, isNode) || nodes.length === 0 || !isListOf(edges, isEdge)) return null;
+    return { nodes, edges };
   } catch {
     return null;
   }
@@ -77,7 +80,15 @@ function readSaved(): Saved | null {
 function keepSectionsInert(nodes: WorkflowBuilderNode[]): WorkflowBuilderNode[] {
   return nodes.map((node) =>
     node.type === NODE_KIND.section
-      ? { ...node, zIndex: -1, selectable: false, draggable: false, connectable: false, deletable: false, focusable: false }
+      ? {
+          ...node,
+          zIndex: -1,
+          selectable: false,
+          draggable: false,
+          connectable: false,
+          deletable: false,
+          focusable: false,
+        }
       : node,
   );
 }
@@ -88,12 +99,12 @@ const saved = readSaved();
 export const initialNodes: WorkflowBuilderNode[] = keepSectionsInert(saved?.nodes ?? santaDiagram.diagram.nodes);
 export const initialEdges: WorkflowBuilderEdge[] = saved?.edges ?? santaDiagram.diagram.edges;
 
-const onDataSave: OnSaveExternal = async (data) => {
+const onDataSave: OnSaveExternal = (data) => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    return 'success';
+    return Promise.resolve('success');
   } catch {
-    return 'error';
+    return Promise.resolve('error');
   }
 };
 

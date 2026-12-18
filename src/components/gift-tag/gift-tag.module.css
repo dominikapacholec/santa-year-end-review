@@ -10,9 +10,7 @@
   border-radius: 6px 14px 14px 6px;
   font-family: var(--xm-font-body);
   color: var(--xm-ink-900);
-  background:
-    linear-gradient(90deg, rgb(174 38 31 / 7%) 0 18px, transparent 18px),
-    var(--xm-cream-100);
+  background: linear-gradient(90deg, rgb(174 38 31 / 7%) 0 18px, transparent 18px), var(--xm-cream-100);
   border: 1px dashed var(--xm-gold-500);
 }
 

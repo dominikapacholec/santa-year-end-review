@@ -9,3 +9,9 @@ minimumReleaseAge: 1440
 allowBuilds:
   # Vite's bundler: its install script checks and links the binary for this platform.
   esbuild: true
+
+peerDependencyRules:
+  allowedVersions:
+    # eslint-plugin-jsx-a11y 6.10.2 (latest) declares ESLint up to 9 but runs
+    # on 10. Remove once a release declares ESLint 10.
+    eslint-plugin-jsx-a11y>eslint: '10'

@@ -14,6 +14,7 @@ export function ResetButton({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const keepEdits = useRef<HTMLButtonElement>(null);
   const popoverId = useId();
   const titleId = useId();
 
@@ -24,6 +25,8 @@ export function ResetButton({ className }: { className?: string }) {
 
   useEffect(() => {
     if (!open) return;
+    // Open on the safe choice.
+    keepEdits.current?.focus();
     // A click elsewhere moves focus there, so it only closes.
     const onPointerDown = (event: MouseEvent) => {
       if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
@@ -69,7 +72,7 @@ export function ResetButton({ className }: { className?: string }) {
             Your moved nodes and edits go back to the workshop. You can still undo it with Ctrl/⌘ + Z.
           </p>
           <div className={styles['actions']}>
-            <button type="button" className={styles['secondary']} onClick={closeAndRefocus} autoFocus>
+            <button type="button" className={styles['secondary']} onClick={closeAndRefocus} ref={keepEdits}>
               Keep my edits
             </button>
             <button type="button" className={styles['primary']} onClick={reset}>

@@ -1,7 +1,7 @@
 import { type Diagram, card, decision, link, merge, section } from './builder';
 import { MID_Y, S1, SECTION_1, laneLabelOffset } from './layout';
 
-export const START_ID = 'start';
+const START_ID = 'start';
 const NEXT_STAGE = 'emergency';
 
 export const stage1: Diagram = merge(
@@ -14,8 +14,18 @@ export const stage1: Diagram = merge(
     description: 'A perfectly serious look back. For now.',
     ...SECTION_1,
     lanes: [
-      { title: 'What you did', icon: 'ListChecks', offsetX: S1.firstQuestion - SECTION_1.x, offsetY: laneLabelOffset(S1.trackA, SECTION_1.y) },
-      { title: 'How you feel', icon: 'MoonStars', offsetX: S1.firstQuestion - SECTION_1.x, offsetY: laneLabelOffset(S1.trackB, SECTION_1.y) },
+      {
+        title: 'What you did',
+        icon: 'ListChecks',
+        offsetX: S1.firstQuestion - SECTION_1.x,
+        offsetY: laneLabelOffset(S1.trackA, SECTION_1.y),
+      },
+      {
+        title: 'How you feel',
+        icon: 'MoonStars',
+        offsetX: S1.firstQuestion - SECTION_1.x,
+        offsetY: laneLabelOffset(S1.trackB, SECTION_1.y),
+      },
     ],
   }),
 

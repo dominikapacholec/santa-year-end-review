@@ -1,7 +1,7 @@
 import { type Diagram, card, decision, link, merge, section } from './builder';
 import { MID_Y, S3, SECTION_3 } from './layout';
 
-export const END_ID = 'christmas-mode';
+const END_ID = 'christmas-mode';
 
 export const stage3: Diagram = merge(
   section({
@@ -53,7 +53,12 @@ export const stage3: Diagram = merge(
     next: END_ID,
     answers: [
       { answer: 'Yes', verdict: 'Finally!', tone: 'cheer', icon: 'Heart' },
-      { answer: 'No', verdict: 'What are you waiting for? Santa has already left!', tone: 'chaos', icon: 'AirplaneTakeoff' },
+      {
+        answer: 'No',
+        verdict: 'What are you waiting for? Santa has already left!',
+        tone: 'chaos',
+        icon: 'AirplaneTakeoff',
+      },
     ],
   }),
 

@@ -30,7 +30,7 @@ Your edits are saved in your browser (localStorage), so nobody else sees them.
 
 ## Run locally
 
-Requires Node 22+ and [pnpm](https://pnpm.io/).
+Requires Node 26 (pinned in `.nvmrc`) and [pnpm](https://pnpm.io/).
 
 ```bash
 pnpm install

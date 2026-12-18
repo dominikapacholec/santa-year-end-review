@@ -28,10 +28,6 @@ It is a real, editable workflow builder, built on
 
 Your edits are saved in your browser (localStorage), so nobody else sees them.
 
-| Sleigh ride | The finale |
-| --- | --- |
-| ![Sleigh ride in progress](docs/sleigh-ride.png) | ![Christmas Mode Activated](docs/finale.png) |
-
 ## Run locally
 
 Requires Node 22+ and [pnpm](https://pnpm.io/).

@@ -4,6 +4,8 @@
 
 **▶ Play with it: https://dominikapacholec.github.io/santa-year-end-review/**
 
+![Demo: touring the stages, opening a gift tag and taking the sleigh ride to the finale](docs/demo.gif)
+
 An interactive, festive workflow diagram. Santa starts with a serious year-end review,
 gets dragged into Christmas preparation chaos, and ends with one final verdict:
 *You've done enough. SLOW DOWN…*

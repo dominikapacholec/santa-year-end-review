@@ -1,10 +1,11 @@
 import { Icon, useStore } from '@workflowbuilder/sdk';
 import type { WorkflowBuilderEdge, WorkflowBuilderNode } from '@workflowbuilder/sdk';
 import { useReactFlow } from '@xyflow/react';
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 
 import styles from './sleigh-ride-panel.module.css';
 
+import { cameraDuration } from '../app/motion';
 import { NODE_KIND, type XmasProperties } from '../nodes/node-kinds';
 import { useRideStore } from './ride-store';
 import { useSleighRide } from './use-sleigh-ride';
@@ -15,6 +16,17 @@ const CAMERA_PADDING = { top: '110px', bottom: '300px', left: '80px', right: '80
 const props = (node?: WorkflowBuilderNode) => (node?.data.properties ?? {}) as XmasProperties;
 
 type Choice = { edge: WorkflowBuilderEdge; target?: WorkflowBuilderNode };
+
+/** Elements whose keys belong to them, not to the ride: text fields and open dialogs. */
+const OWNS_ITS_KEYS =
+  'input, textarea, select, [contenteditable]:not([contenteditable="false"]), dialog, [role="dialog"]';
+
+function isRideKey(event: KeyboardEvent): boolean {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return false;
+  // A modal dialog (the finale) handles its own keys, wherever focus is.
+  if (document.querySelector('dialog[open]')) return false;
+  return !(event.target instanceof Element && event.target.closest(OWNS_ITS_KEYS));
+}
 
 /** The ride's dashboard: where you are, and what you can answer. */
 export function SleighRidePanel() {
@@ -44,23 +56,34 @@ function RidePanel() {
   useEffect(() => {
     const ids = [currentId, ...(targetsKey ? targetsKey.split(',') : [])];
     const timer = window.setTimeout(() => {
-      void fitView({ nodes: ids.map((id) => ({ id })), duration: 700, maxZoom: 1, padding: CAMERA_PADDING });
+      void fitView({
+        nodes: ids.map((id) => ({ id })),
+        duration: cameraDuration(700),
+        maxZoom: 1,
+        padding: CAMERA_PADDING,
+      });
     }, 50);
     return () => window.clearTimeout(timer);
   }, [currentId, targetsKey, fitView]);
 
-  // Keyboard: 1–3 pick an answer, Backspace goes back, Escape leaves.
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') stop();
-      if (event.key === 'Backspace') back();
-      const index = Number(event.key) - 1;
-      const choice = choices[index];
+  // Keyboard: 1–9 pick an answer, Backspace goes back, Escape leaves.
+  const onKey = useEffectEvent((event: KeyboardEvent) => {
+    if (!isRideKey(event)) return;
+    if (event.key === 'Escape') {
+      stop();
+    } else if (event.key === 'Backspace') {
+      back();
+    } else if (/^[1-9]$/.test(event.key)) {
+      const choice = choices[Number(event.key) - 1];
       if (choice) advance(choice.edge.id, choice.edge.target);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    }
   });
+
+  useEffect(() => {
+    const listener = (event: KeyboardEvent) => onKey(event);
+    window.addEventListener('keydown', listener);
+    return () => window.removeEventListener('keydown', listener);
+  }, []);
 
   if (!current) {
     return null;
@@ -80,7 +103,11 @@ function RidePanel() {
           : null;
 
   return (
-    <aside className={styles['panel']} aria-live="polite" aria-label="Sleigh Ride">
+    <aside className={styles['panel']} aria-label="Sleigh Ride">
+      {/* Announces each stop on its own, without reading out the whole panel. */}
+      <p className="visually-hidden" role="status">
+        Stop {nodePath.length}: {label}
+      </p>
       <header className={styles['top']}>
         <span className={styles['kicker']}>
           <Icon name="Sparkle" size="inherit" /> Sleigh Ride · stop {nodePath.length}
@@ -96,7 +123,10 @@ function RidePanel() {
         </div>
       </header>
 
-      <h2 className={styles['title']}>{label}</h2>
+      {/* Focusable from code only: where focus lands when the finale closes. */}
+      <h2 className={styles['title']} tabIndex={-1} data-ride-panel-title>
+        {label}
+      </h2>
       {description && !isEnd && <p className={styles['description']}>{description}</p>}
       {prompt && <p className={styles['prompt']}>{prompt}</p>}
 

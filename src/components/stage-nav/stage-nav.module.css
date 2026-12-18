@@ -60,8 +60,14 @@
 }
 
 @media (max-width: 1400px) {
+  /* Hidden from sight only: screen readers still hear the stage name. */
   .label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .chip {

@@ -12,7 +12,9 @@
   border-radius: var(--xm-radius-m);
   color: var(--xm-ink-900);
   background: var(--xm-cream-50);
-  box-shadow: var(--xm-shadow-lift), 0 0 0 1px var(--xm-cream-300);
+  box-shadow:
+    var(--xm-shadow-lift),
+    0 0 0 1px var(--xm-cream-300);
   animation: pop 160ms var(--xm-ease);
 }
 

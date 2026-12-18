@@ -10,6 +10,7 @@ import './styles/wb-theme.css';
 import './styles/global.css';
 
 import { App } from './app/app';
+import { AppErrorBoundary } from './app/app-error-boundary';
 
 const container = document.getElementById('app');
 if (!container) {
@@ -18,6 +19,8 @@ if (!container) {
 
 createRoot(container).render(
   <StrictMode>
-    <App />
+    <AppErrorBoundary>
+      <App />
+    </AppErrorBoundary>
   </StrictMode>,
 );

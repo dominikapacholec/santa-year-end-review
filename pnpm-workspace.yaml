@@ -1,2 +1,17 @@
+# pnpm settings for this single-package project.
+
+# Install a published version only after it has been public for a day:
+# compromised releases are usually caught and pulled within hours. Explicit,
+# so an install that needs a younger version fails instead of quietly
+# resolving an older one.
+minimumReleaseAge: 1440
+
 allowBuilds:
+  # Vite's bundler: its install script checks and links the binary for this platform.
   esbuild: true
+
+peerDependencyRules:
+  allowedVersions:
+    # eslint-plugin-jsx-a11y 6.10.2 (latest) declares ESLint up to 9 but runs
+    # on 10. Remove once a release declares ESLint 10.
+    eslint-plugin-jsx-a11y>eslint: '10'

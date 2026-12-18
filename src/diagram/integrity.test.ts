@@ -53,7 +53,9 @@ describe('checkIntegrity', () => {
   });
 
   it('reports an unlabelled answer', () => {
-    const unlabelled = edges.map((edge) => (edge.id === 'd1-plans->d1-plans-yes' ? link('d1-plans', 'd1-plans-yes') : edge));
+    const unlabelled = edges.map((edge) =>
+      edge.id === 'd1-plans->d1-plans-yes' ? link('d1-plans', 'd1-plans-yes') : edge,
+    );
     expect(checkIntegrity(nodes, unlabelled).some((p) => p.message.includes('needs a label'))).toBe(true);
   });
 });

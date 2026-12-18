@@ -47,7 +47,9 @@
   background:
     repeating-linear-gradient(-45deg, transparent 0 14px, rgb(255 255 255 / 5%) 14px 28px),
     linear-gradient(135deg, var(--xm-red-500), var(--xm-red-700));
-  box-shadow: var(--xm-shadow-lift), inset 0 0 0 1.5px rgb(229 205 125 / 60%);
+  box-shadow:
+    var(--xm-shadow-lift),
+    inset 0 0 0 1.5px rgb(229 205 125 / 60%);
 }
 
 .start .kicker {
@@ -122,7 +124,9 @@
   border-radius: 7px;
   transform: rotate(45deg);
   background: linear-gradient(135deg, var(--xm-gold-300), var(--xm-gold-600));
-  box-shadow: 0 2px 6px rgb(138 101 20 / 35%), inset 0 0 0 1.5px rgb(255 255 255 / 45%);
+  box-shadow:
+    0 2px 6px rgb(138 101 20 / 35%),
+    inset 0 0 0 1.5px rgb(255 255 255 / 45%);
 }
 
 .diamond-icon {
@@ -144,7 +148,9 @@
   border-radius: var(--xm-radius-m);
   color: var(--xm-cream-50);
   background: linear-gradient(160deg, var(--xm-pine-600), var(--xm-forest-700));
-  box-shadow: var(--xm-shadow-card), inset 0 0 0 1px rgb(255 255 255 / 10%);
+  box-shadow:
+    var(--xm-shadow-card),
+    inset 0 0 0 1px rgb(255 255 255 / 10%);
 }
 
 .task .title {

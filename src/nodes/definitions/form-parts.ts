@@ -24,5 +24,5 @@ export function giftTag<T extends NodeSchema>(fields: Array<GiftTagField<T>>): U
       scope: `#/properties/${key}`,
       label,
     })),
-  } as UISchemaElement;
+  };
 }

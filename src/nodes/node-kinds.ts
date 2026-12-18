@@ -8,8 +8,6 @@ export const NODE_KIND = {
   section: 'xmas-section',
 } as const;
 
-export type NodeKind = (typeof NODE_KIND)[keyof typeof NODE_KIND];
-
 export const STAGES = {
   review: { short: 'Stage 1', nav: 'Review', title: 'The Year-End Review' },
   chaos: { short: 'Stage 2', nav: 'Chaos', title: 'Christmas Preparation & Chaos' },
@@ -24,7 +22,7 @@ export const stageOptions = (Object.keys(STAGES) as Stage[]).map((stage, index) 
 }));
 
 /** Mood of a verdict sticker. */
-export const TONES = {
+const TONES = {
   cheer: 'Cheer (it went fine)',
   chaos: 'Chaos (here we go again)',
   meh: 'Meh (that is life)',

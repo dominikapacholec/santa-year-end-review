@@ -86,5 +86,3 @@ declare module '@workflowbuilder/sdk' {
     icons: typeof appIcons;
   }
 }
-
-export type AppIconName = keyof typeof appIcons;

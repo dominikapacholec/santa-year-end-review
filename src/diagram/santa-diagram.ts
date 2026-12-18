@@ -5,7 +5,7 @@ import { stage1 } from './stage-1-review';
 import { stage2 } from './stage-2-chaos';
 import { stage3 } from './stage-3-verdict';
 
-export const DIAGRAM_NAME = "Santa's Great Year-End Review";
+const DIAGRAM_NAME = "Santa's Great Year-End Review";
 
 const { nodes, edges } = merge(stage1, stage2, stage3);
 
@@ -22,7 +22,7 @@ export const santaDiagram: DiagramModel = {
   },
 };
 
-export const santaTemplate: TemplateModel = {
+const santaTemplate: TemplateModel = {
   id: 1,
   name: DIAGRAM_NAME,
   icon: 'Gift',

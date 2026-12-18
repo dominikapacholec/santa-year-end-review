@@ -9,6 +9,7 @@ import { useReactFlow } from '@xyflow/react';
 
 import styles from './gift-tag.module.css';
 
+import { cameraDuration } from '../../app/motion';
 import { NODE_KIND, STAGES, type XmasProperties } from '../../nodes/node-kinds';
 
 const KIND_NAME: Record<string, string> = {
@@ -48,7 +49,7 @@ function GiftTagContent() {
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const goTo = (id: string) => {
     setSelection({ nodeIds: [id] });
-    void fitView({ nodes: [{ id }], duration: 600, maxZoom: 0.9, padding: FOCUS_PADDING });
+    void fitView({ nodes: [{ id }], duration: cameraDuration(600), maxZoom: 0.9, padding: FOCUS_PADDING });
   };
 
   if (selection.edge) {
@@ -105,7 +106,9 @@ function NodeTag({
       />
       <Connections
         title={outgoing.length > 1 ? `${outgoing.length} possible answers` : 'What happens next'}
-        empty={node.type === NODE_KIND.end ? 'Every path ends here. Slow down.' : 'A dead end. Connect it to something.'}
+        empty={
+          node.type === NODE_KIND.end ? 'Every path ends here. Slow down.' : 'A dead end. Connect it to something.'
+        }
         rows={outgoing.map((edge) => ({
           id: edge.id,
           nodeId: edge.target,
@@ -142,7 +145,17 @@ function EdgeTag({ edge, byId, goTo }: { edge: WorkflowBuilderEdge; byId: Lookup
 
 type Row = { id: string; nodeId: string; text: string; answer?: string; direction: 'from' | 'to' };
 
-function Connections({ title, empty, rows, goTo }: { title: string; empty: string; rows: Row[]; goTo: (id: string) => void }) {
+function Connections({
+  title,
+  empty,
+  rows,
+  goTo,
+}: {
+  title: string;
+  empty: string;
+  rows: Row[];
+  goTo: (id: string) => void;
+}) {
   if (rows.length === 0 && !empty) return null;
   const shown = rows.slice(0, MAX_ROWS);
 

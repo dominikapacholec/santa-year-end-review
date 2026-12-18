@@ -43,7 +43,8 @@ export function checkIntegrity(allNodes: WorkflowBuilderNode[], edges: WorkflowB
     const label = String(node.data.properties.label ?? node.id);
     const out = outgoing.get(node.id) ?? [];
 
-    if (!reachable.has(node.id)) problems.push({ nodeId: node.id, message: `"${label}" cannot be reached from the start` });
+    if (!reachable.has(node.id))
+      problems.push({ nodeId: node.id, message: `"${label}" cannot be reached from the start` });
     if (!canFinish.has(node.id)) problems.push({ nodeId: node.id, message: `"${label}" never reaches the finale` });
 
     if (node.type === NODE_KIND.end && out.length > 0) {
